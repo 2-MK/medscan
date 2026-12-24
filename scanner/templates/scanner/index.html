@@ -1,0 +1,123 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MedScan | Chest X-ray analysis</title>
+    <link rel="stylesheet" href="{% static 'scanner/style.css' %}">
+</head>
+<body>
+    <main class="page-shell">
+        <nav class="navbar" aria-label="Main navigation">
+            <a class="brand" href="{% url 'index' %}">
+                <span class="brand-mark" aria-hidden="true">+</span>
+                <span>MedScan</span>
+            </a>
+            <span class="status-pill"><span></span> Local analysis</span>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">AI-ASSISTED RADIOLOGY</p>
+                <h1>Chest X-ray analysis,<br><em>made simple.</em></h1>
+                <p class="intro">Upload a chest X-ray to analyze it locally with the CNN model. Your image is processed in memory and is not stored.</p>
+                <div class="trust-row">
+                    <span>Private by design</span>
+                    <span>Runs locally</span>
+                    <span>Instant preview</span>
+                </div>
+            </div>
+
+            <div class="analysis-card">
+                <div class="card-heading">
+                    <div>
+                        <p class="step-label">STEP 1 OF 1</p>
+                        <h2>Upload X-ray</h2>
+                    </div>
+                    <span class="lock-icon" aria-hidden="true">⌁</span>
+                </div>
+
+                <form method="post" enctype="multipart/form-data" id="scan-form">
+                    {% csrf_token %}
+                    <label class="drop-zone" for="scan-upload" id="drop-zone">
+                        <input type="file" name="image" id="scan-upload" accept="image/jpeg,image/png" required>
+                        <img id="preview" alt="Selected X-ray preview">
+                        <div class="upload-copy" id="upload-copy">
+                            <span class="upload-icon" aria-hidden="true">↑</span>
+                            <strong>Drop your X-ray here</strong>
+                            <small>or click to browse · JPEG / PNG · max 10 MB</small>
+                        </div>
+                    </label>
+
+                    <button type="submit" class="analyze-button" id="analyze-button">
+                        Analyze X-ray <span aria-hidden="true">→</span>
+                    </button>
+                </form>
+
+                {% if result %}
+                    <section class="result success" aria-live="polite">
+                        <span class="result-kicker">ANALYSIS COMPLETE</span>
+                        <strong>{{ result.label }}</strong>
+                        <span>{{ result.confidence }}% confidence</span>
+                    </section>
+                {% elif error %}
+                    <section class="result error" role="alert">
+                        <strong>Analysis unavailable</strong>
+                        <span>{{ error }}</span>
+                    </section>
+                {% endif %}
+
+                <p class="disclaimer">For educational use only. Not a medical diagnosis.</p>
+            </div>
+        </section>
+
+        <footer>
+            <span>MedScan local prototype</span>
+            <span>Powered by Django + CNN</span>
+        </footer>
+    </main>
+
+    <script>
+        const input = document.getElementById("scan-upload");
+        const preview = document.getElementById("preview");
+        const uploadCopy = document.getElementById("upload-copy");
+        const dropZone = document.getElementById("drop-zone");
+        const button = document.getElementById("analyze-button");
+
+        input.addEventListener("change", () => {
+            const file = input.files[0];
+            if (!file) return;
+            preview.src = URL.createObjectURL(file);
+            preview.classList.add("visible");
+            uploadCopy.classList.add("hidden");
+            button.disabled = false;
+        });
+
+        ["dragenter", "dragover"].forEach(type => {
+            dropZone.addEventListener(type, event => {
+                event.preventDefault();
+                dropZone.classList.add("dragging");
+            });
+        });
+
+        ["dragleave", "drop"].forEach(type => {
+            dropZone.addEventListener(type, () => dropZone.classList.remove("dragging"));
+        });
+
+        dropZone.addEventListener("drop", event => {
+            event.preventDefault();
+            const file = event.dataTransfer.files[0];
+            if (file && ["image/jpeg", "image/png"].includes(file.type)) {
+                input.files = event.dataTransfer.files;
+                input.dispatchEvent(new Event("change"));
+            }
+        });
+
+        document.getElementById("scan-form").addEventListener("submit", () => {
+            button.disabled = true;
+            button.textContent = "Analyzing…";
+        });
+    </script>
+</body>
+</html>
