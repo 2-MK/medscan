@@ -1,0 +1,283 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MedScan | Home</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #101828, #1e40af, #2563eb);
+            color: #172554;
+        }
+
+        /* Navbar */
+        nav {
+            height: 75px;
+            padding: 0 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            color: white;
+            font-size: 26px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        .nav-text {
+            color: #dbeafe;
+            font-size: 14px;
+        }
+
+        /* Main Section */
+        .main {
+            min-height: calc(100vh - 75px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px 70px;
+        }
+
+        .hero {
+            text-align: center;
+            max-width: 750px;
+            margin-bottom: 45px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 8px 18px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 30px;
+            color: #bfdbfe;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: 46px;
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: #93c5fd;
+        }
+
+        .hero p {
+            color: #dbeafe;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        /* Portal Cards */
+        .portal-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .portal-card {
+            background: white;
+            width: 350px;
+            padding: 35px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .portal-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 45px rgba(0,0,0,0.3);
+        }
+
+        .icon {
+            width: 65px;
+            height: 65px;
+            border-radius: 16px;
+            background: #eff6ff;
+            color: #2563eb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            margin: 0 auto 22px;
+        }
+
+        .portal-card h2 {
+            color: #172554;
+            margin-bottom: 12px;
+            font-size: 23px;
+        }
+
+        .portal-card p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+            min-height: 45px;
+            margin-bottom: 25px;
+        }
+
+        .portal-btn {
+            display: block;
+            text-decoration: none;
+            padding: 13px;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .portal-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .admin .icon {
+            background: #eef2ff;
+            color: #4338ca;
+        }
+
+        .admin .portal-btn {
+            background: #172554;
+        }
+
+        .admin .portal-btn:hover {
+            background: #1e40af;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #bfdbfe;
+            font-size: 12px;
+        }
+
+        @media(max-width: 700px) {
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .portal-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .portal-card {
+                width: 100%;
+                max-width: 380px;
+            }
+
+            nav {
+                padding: 0 5%;
+            }
+
+            .nav-text {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Med<span>Scan</span></div>
+        <div class="nav-text">AI Medical Image Classification</div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <section class="hero">
+
+            <div class="tag">AI-POWERED MEDICAL PLATFORM</div>
+
+            <h1>
+                Smarter Medical<br>
+                <span>Image Analysis</span>
+            </h1>
+
+            <p>
+                Welcome to MedScan, an intelligent medical image
+                classification platform powered by deep learning.
+                Select your portal to continue.
+            </p>
+
+        </section>
+
+        <!-- Portal Selection -->
+        <section class="portal-container">
+
+            <!-- Admin Portal -->
+            <div class="portal-card admin">
+
+                <div class="icon">♙</div>
+
+                <h2>Admin Portal</h2>
+
+                <p>
+                    Manage users, monitor system activities
+                    and maintain the MedScan platform.
+                </p>
+
+                <a href="{% url 'admin_login' %}" class="portal-btn">
+                    Admin Login →
+                </a>
+
+            </div>
+
+            <!-- User Portal -->
+            <div class="portal-card">
+
+                <div class="icon">👤</div>
+
+                <h2>User Portal</h2>
+
+                <p>
+                    Access your account, upload medical images
+                    and view AI-powered classification results.
+                </p>
+
+                <a href="{% url 'login' %}" class="portal-btn">
+                    User Login →
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 MedScan | AI-Based Medical Image Classification
+    </footer>
+
+</body>
+</html>

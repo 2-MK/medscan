@@ -4,6 +4,8 @@ from django.shortcuts import render
 from .forms import ScanUploadForm
 from .prediction import ModelUnavailableError, predict_image
 
+def home(request):
+    return render(request, 'scanner/home.html')
 
 def index(request):
     form = ScanUploadForm()
@@ -90,4 +92,42 @@ def logout_view(request):
     return redirect('login')
 
 
+from .models import Admin
+from django.shortcuts import render, redirect
+from django.contrib import messages
 
+def admin_login(request):
+
+    if request.method == 'POST':
+
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+
+        try:
+            admin = Admin.objects.get(username=username)
+
+            if check_password(password, admin.password):
+
+                request.session['admin_id'] = admin.id
+                request.session['admin_name'] = admin.name
+
+                return redirect('admin_dashboard')
+
+            else:
+                messages.error(request, 'Invalid password')
+
+        except Admin.DoesNotExist:
+            messages.error(request, 'Admin account not found')
+
+    return render(request, 'scanner/admin_login.html')
+
+def admin_dashboard(request):
+
+    if 'admin_id' not in request.session:
+        return redirect('admin_login')
+
+    return render(request, 'scanner/admin_dashboard.html')
+
+def admin_logout(request):
+    request.session.flush()
+    return redirect('admin_login')
