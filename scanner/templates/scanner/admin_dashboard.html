@@ -1,17 +1,159 @@
+{% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MedScan Admin Dashboard</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- External CSS -->
+    <link rel="stylesheet" href="{% static 'scanner/admin_dashboard.css' %}">
 </head>
 <body>
 
-    <h1>Welcome, {{ request.session.admin_name }}</h1>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <i class="fa-solid fa-heart-pulse"></i>
+            <span>MedScan Admin</span>
+        </div>
 
-    <h2>MedScan Administration Portal</h2>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-link active">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-link">
+                <i class="fa-solid fa-users"></i>
+                <span>Patients</span>
+            </a>
+            <a href="#" class="nav-link">
+                <i class="fa-solid fa-user-doctor"></i>
+                <span>Doctors</span>
+            </a>
+            <a href="#" class="nav-link">
+                <i class="fa-solid fa-file-medical"></i>
+                <span>Scans & Reports</span>
+            </a>
+            <a href="#" class="nav-link">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Appointments</span>
+            </a>
+            <a href="#" class="nav-link">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
 
-    <p>You have successfully logged in.</p>
+        <div class="sidebar-footer">
+            <a href="{% url 'admin_logout' %}" class="logout-btn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
 
-    <a href="{% url 'admin_logout' %}">Logout</a>
+    <!-- Main Content -->
+    <div class="main-wrapper">
+        <!-- Top Header Bar -->
+        <header class="topbar">
+            <div class="topbar-title">
+                <h2>MedScan Administration Portal</h2>
+            </div>
+            <div class="topbar-user">
+                <div class="user-badge">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <span>{{ request.session.admin_name }}</span>
+                </div>
+                <a href="{% url 'admin_logout' %}" class="topbar-logout" title="Logout">
+                    <i class="fa-solid fa-power-off"></i>
+                </a>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <main class="content">
+            <!-- Welcome Banner -->
+            <section class="welcome-banner">
+                <div>
+                    <h1>Welcome, {{ request.session.admin_name }}</h1>
+                    <p>You have successfully logged in to the MedScan Administration Portal.</p>
+                </div>
+                <span class="status-pill">
+                    <i class="fa-solid fa-circle-check"></i> System Online
+                </span>
+            </section>
+
+            <!-- Quick Stats Grid -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <span class="stat-label">Total Scans</span>
+                        <h3 class="stat-number">1,248</h3>
+                    </div>
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-x-ray"></i>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <span class="stat-label">Registered Patients</span>
+                        <h3 class="stat-number">842</h3>
+                    </div>
+                    <div class="stat-icon teal">
+                        <i class="fa-solid fa-hospital-user"></i>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <span class="stat-label">Active Doctors</span>
+                        <h3 class="stat-number">36</h3>
+                    </div>
+                    <div class="stat-icon indigo">
+                        <i class="fa-solid fa-stethoscope"></i>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <span class="stat-label">Pending Reviews</span>
+                        <h3 class="stat-number">14</h3>
+                    </div>
+                    <div class="stat-icon amber">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Actions Panel -->
+            <section class="panel">
+                <div class="panel-header">
+                    <h3>Quick Actions</h3>
+                </div>
+                <div class="actions-grid">
+                    <a href="#" class="action-card">
+                        <i class="fa-solid fa-upload"></i>
+                        <span>Upload New Scan</span>
+                    </a>
+                    <a href="#" class="action-card">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <span>Add Patient</span>
+                    </a>
+                    <a href="#" class="action-card">
+                        <i class="fa-solid fa-file-export"></i>
+                        <span>Export Reports</span>
+                    </a>
+                    <a href="#" class="action-card">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Audit Logs</span>
+                    </a>
+                </div>
+            </section>
+        </main>
+    </div>
 
 </body>
 </html>
